@@ -1,0 +1,9 @@
+digraph{
+a -> b
+a -> c
+c -> d
+d -> e
+e -> f
+c -> f
+
+}
