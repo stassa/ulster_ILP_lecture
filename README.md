@@ -9,6 +9,7 @@ Table of Contents
 
 - [Lecture Slides](#lecture-slides)
 - [Live Coding Session](#live-coding-session)
+- [Vanilla](#vanilla)
 - [Demo Session](#demo-session)
 - [Bibliography](#bibliography)
 
@@ -27,6 +28,47 @@ on a "vanilla" Prolog meta-interpreter.
 
 The source code for the live coding session is in src/vanilline.pl and the data
 we will use to train and test it is in data/path.pl.
+
+Vanilla
+-------
+
+The Vanilline meta-interpreter we saw in the live coding session is quite
+limited and a bit clunky with its reliance on "lifting" to get rid of
+substitutions of first-order variables.
+
+A considerably more advanced version, called Vanilla, is available here:
+
+[Vanilla](https://github.com/stassa/vanilla)
+
+Vanilla started out as a module in Louise, one of the two MIL systems we will
+see in the demo session. At some point it was split off into a standalone
+learning and reasoning engine and placed in its own repository, above. That is
+so it can be used to build new MIL systems, unrelated to Louise.
+
+Vanilla comes with four MIL systems included as libraries. They are as follows:
+
+1. [Simpleton](https://github.com/stassa/vanilla/tree/master/lib/simpleton)
+
+As the name implies this is a very simple MIL system, an obligate one-shot
+learner, meant as a basic example to demonstrate the development of MIL systems
+with Vanilla.
+
+2. [Metagol](https://github.com/stassa/vanilla/tree/master/lib/metagol)
+
+This is a version of the original MIL system, Metagol. It is included to
+demonstrate the ability of Vanilla to be used as a learning engine for existing
+MIL systems.
+
+3. [Louise](https://github.com/stassa/vanilla/tree/master/lib/louise) 
+
+This is a shorter and less feature-full implementation of Louise than the
+original one we will see in the examples. It is meant as a more advanced example
+to illustrate the development of a more advanced MIL system on top of Vanilla.
+
+4. [Poker](https://github.com/stassa/vanilla/tree/master/lib/poker)
+
+This is a fully-fledged MIL system not really meant as a demonstration. We will
+see more about Poker in the demo session.
 
 Demo Session
 ------------
@@ -72,7 +114,7 @@ exponentially more time-efficient than MIL implementations that search for an
 optimal program, like for example the original MIL system, Metagol. You can
 find details of that surprising result in the paper linked above.
 
-### Learning even by inventing odd
+### Learning "even" by inventing "odd"
 
 For this example we will use the Louise you can get from the main Louse
 repository, here:
@@ -80,7 +122,10 @@ repository, here:
 [louise](https://github.com/stassa/louise)
 
 The example in the demo is the same as the motivational example in the lecture
-slides. You can find the experiment file for it in [Louise's examples folder](https://github.com/stassa/louise/tree/master/data/examples).
+slides. You can find the experiment file for it in Louise's examples folder,
+here:
+
+[even_odd.pl](https://github.com/stassa/louise/blob/master/data/examples/even_odd.pl)
 
 Take the following steps to run this example:
 
@@ -109,7 +154,7 @@ true.
 
 Alterantively, if you're on windows, you can double-click `load_project.pl`.
 It's a good idea to avoid that on a system where the $Editor variale is not set
-to PCEMacs.
+to PCEmacs.
 
 If you don't want the IDE and doc browser, you can instead start the project
 by loading the `load_headless.pl` file, also in the root directory of your
@@ -194,7 +239,7 @@ Congratulations! You learned your first program with MIL.
 ## Maze solving
 
 This part of the demo session is based on a paper published at the International
-Joint Conference of Learning and Reasoning (IJCLR) 2024. The published paper is
+Joint Conferences of Learning and Reasoning (IJCLR) 2024. The published paper is
 not open access but you can find a pre-print on arxiv, here:
 
 [From Model-Based Learning to Model-Free Behaviour with Meta-Interpretive Learning](https://arxiv.org/abs/2507.16434)
@@ -204,7 +249,7 @@ repository:
 
 [IJCLR 2024 Experiments](https://github.com/stassa/ijclr_2024_experiments)
 
-The README in that repository includes instructions to lead and run the
+The README in that repository includes instructions to load and run the
 test script from the demo.
 
 The path to the test script is as follows:
@@ -262,14 +307,12 @@ open-acces:
 
 [Self-Supervised Inductive Logic Programming](https://ojs.aaai.org/index.php/AAAI/article/view/39010)
 
-The main Poker version is under the `lib` folder in Vanilla, here:
-
-[Poker](https://github.com/stassa/vanilla/tree/master/lib/poker)
-
-However (more confusion) the Poker version we'll see in the demo is the one from
-the AAAI26 paper, which can be found here:
+The Poker version we'll see in the demo is the one from the AAAI26 paper's code
+supplement, which can be found here:
 
 [aaai_26_experiments](https://github.com/stassa/aaai_26_experiments)
+
+### L-Systems
 
 L-Systems are a grammar formalism distinct from phrase-structure grammars (like
 CFGs) and used to describe shapes with branching and self-similarity, like
