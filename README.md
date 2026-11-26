@@ -29,6 +29,18 @@ on a "vanilla" Prolog meta-interpreter.
 The source code for the live coding session is in src/vanilline.pl and the data
 we will use to train and test it is in data/path.pl.
 
+If you want to follow along with the live coding session you will need to
+install SWI-Prolog on your system. You can can download SWI-Prolog from the
+following URL:
+
+[SWI-Prolog downloads](https://www.swi-prolog.org/download/stable)
+
+For the live coding session it's probably best to download and install the
+latest [Stable Release](https://www.swi-prolog.org/download/stable)
+
+There won't be time in the live coding session to do this, so it's better to be
+prepared and download it before the lecture.
+
 Vanilla
 -------
 
