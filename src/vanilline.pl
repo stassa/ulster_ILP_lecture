@@ -2,9 +2,12 @@
                     ,prove/3
                     ,prove/4
                     ,prove/5
+                    ,prove_super/3
                     ]).
 
 :-use_module(project_root(configuration)).
+:-use_module(lib(encapsulation/encapsulation)).
+:-use_module(lib(lifting/lifting)).
 
 /** <module> An inductive, second-order Prolog meta-interpreter.
 
@@ -23,7 +26,22 @@ to resolve with second-order definite clauses.
 Example query:
 
 ==
-120 ?- _Sig = [path/2,inv/2], _K = 8, G = m(path,a,f), prove(G, _K, _Sig, [], _Ss), excapsulated_clauses(_Sig,_Ss,_Es), lifted_program(_Es,_Ls), sort(_Ls,_Rs), forall(member(_Ds,_Rs), (numbervars(_Ds), writeln(_Ds))).
+112 ?- listing(path:m/3).
+m(edge, a, b).
+m(edge, a, c).
+m(edge, c, d).
+m(edge, d, e).
+m(edge, e, f).
+m(edge, c, f).
+m(_P, X, Y) :-
+    m(_Q, X, Y).
+m(P, X, Y) :-
+    m(_Q, X, Z),
+    m(P, Z, Y).
+
+true.
+
+113 ?- _Sig = [path/2,inv/2], _K = 8, G = m(path,a,f), prove(G, _K, _Sig, [], _Ss), excapsulated_clauses(_Sig,_Ss,_Es), lifted_program(_Es,_Ls), sort(_Ls,_Rs), forall(member(_Ds,_Rs), (numbervars(_Ds), writeln(_Ds))).
 path(A,B):-edge(A,B)
 path(A,B):-edge(A,C),path(C,B)
 path(A,B):-path(A,B)
@@ -38,12 +56,62 @@ path(A,B):-edge(A,B)
 path(A,B):-edge(A,C),path(C,B)
 path(A,B):-inv(A,B)
 path(A,B):-path(A,B)
-G = m(path, a, f) .
+G = m(path, a, f) ;
+inv(A,B):-edge(A,B)
+inv(A,B):-edge(A,C),inv(C,B)
+inv(A,B):-inv(A,B)
+path(A,B):-inv(A,B)
+path(A,B):-path(A,B)
+G = m(path, a, f)
 ==
 
 */
 
-%!      prove(:Literals,+Signature,+Limit,+Acc,-Bind) is nondet.
+
+%!      prove_super(?Goal,+Limit,+Signature) is nondet.
+%
+%       Prove a Goal and print out the learned hypothesis.
+%
+%       Put everything together: learning, excapsulation, lifting.
+%
+%       Example query:
+%
+%       ==
+%       ?- _Sig = [path/2,inv/2], _K = 3, G = m(path,a,f), prove_super(G, _K, _Sig).
+%       path(A,B):-edge(A,B)
+%       path(A,B):-edge(A,C),path(C,B)
+%       path(A,B):-path(A,B)
+%       G = m(path, a, f) ;
+%       inv(A,B):-edge(A,B)
+%       inv(A,B):-edge(A,C),inv(C,B)
+%       path(A,B):-inv(A,B)
+%       G = m(path, a, f) ;
+%       path(A,B):-edge(A,B)
+%       path(A,B):-edge(A,C),path(C,B)
+%       G = m(path, a, f) .
+%       ==
+%
+prove_super(G,K,Sig):-
+        prove(G,K,Sig,[],Cs)
+        ,excapsulated_clauses(Sig,Cs,Es)
+        ,lifted_program(Es,Ls)
+        %,sort(Ls,Rs)
+        ,setof(R,
+               Ls^(member(R,Ls)
+                  ,numbervars(R)
+                  )
+              ,Rs
+              )
+        ,forall(member(C,Rs)
+               ,write_term(C,[numbervars(true)
+                             ,quoted(true)
+                             ,fullstop(true)
+                             ,nl(true)
+                             ])
+               ).
+
+
+%!      prove(:Literals,+Limit,+Signature,+Acc,-Bind) is nondet.
 %
 %       Prove a stack of Literals.
 %
