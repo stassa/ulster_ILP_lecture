@@ -17,6 +17,7 @@ edit_files:-
 	edit(project_root(load_project))
 	,edit(project_root(configuration))
 	,edit(src(vanilline))
+	,edit(data(path))
 	.
 :-edit_files.
 
