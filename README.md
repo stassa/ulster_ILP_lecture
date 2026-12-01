@@ -13,7 +13,7 @@ Repository directory structure
 │   .gitignore          : git ignore file
 │   configuration.pl    : Project configuration file used to load data
 │   load_project.pl     : Project load file.
-│   README.md
+│   README.md           : This file
 │
 ├───data                : Data used in live coding session.
 │       ackermann.pl            : Ackermann function example.
