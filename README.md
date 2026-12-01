@@ -10,35 +10,35 @@ Repository directory structure
 ```
 <installation root>
 |
-│   .gitignore          : git ignore file
-│   configuration.pl    : Project configuration file used to load data
-│   load_project.pl     : Project load file.
-│   README.md           : This file
+│   .gitignore                          : git ignore file
+│   configuration.pl                    : Project configuration file used to load data
+│   load_project.pl                     : Project load file.
+│   README.md                           : This file
 │
-├───data                : Data used in live coding session.
-│       ackermann.pl            : Ackermann function example.
-│       encapsulated_path.pl    : Live coding data in encapsulated form.
-│       list_last.pl            : List last element example.
-│       path.dot                : Dot file for graph in path.pl.
-│       path.pl                 : Live coding data.
+├───data                                : Data used in live coding session.
+│       ackermann.pl                    : Ackermann function example.
+│       encapsulated_path.pl            : Live coding data in encapsulated form.
+│       list_last.pl                    : List last element example.
+│       path.dot                        : Dot file for graph in path.pl.
+│       path.pl                         : Live coding data.
 │
-├───lib                  : Libraries used in live coding session.   
-│   ├───encapsulation           : Encapsulation library 
-│   │       encapsulation.pl        : Encapsulate second- and first-order literals
+├───lib                                 : Libraries used in live coding session.   
+│   ├───encapsulation                   : Encapsulation library 
+│   │       encapsulation.pl            : Encapsulate second- and first-order literals
 │   │
-│   └───lifting                 : Variabilisation library.
+│   └───lifting                         : Variabilisation library.
 │           lifting.pl                  : Replace ground terms with variables
 │           lifting_configuration.pl    : Config options for lifting.pl
 │
-├───output              : Output directory for images etc.
-│       path.jpeg           : Rendering of dot file for graph in path.pl
+├───output                              : Output directory for images etc.
+│       path.jpeg                       : Rendering of dot file for graph in path.pl
 │
-├───slides              : Lecture slides
-│       ILP in the Age of LLMs.pdf  : Lecture slides pdf
-│       ILP in the Age of LLMs.pptx : Lecture slides Power Point
+├───slides                              : Lecture slides
+│       ILP in the Age of LLMs.pdf      : Lecture slides pdf
+│       ILP in the Age of LLMs.pptx     : Lecture slides Power Point
 │
-└───src                 : Code for the live coding session
-        vanilline.pl        : Simplifed Meta-Interpretive Learning engine.
+└───src                                 : Code for the live coding session
+        vanilline.pl                    : Simplifed Meta-Interpretive Learning engine.
 
 ```
 
