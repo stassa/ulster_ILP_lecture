@@ -4,6 +4,20 @@ A Hands-on Introduction to Inductive Logic Programming
 This is the repository for the lecture on Inductive Logic Programming (ILP)
 presented at Ulster in 03 December 2026.
 
+Repository directory structure
+------------------------------
+
+```
+C:.
+├───data                : Data used in live coding session.
+├───lib                 : Libraries used in live coding session.
+│   ├───encapsulation   : Encapsulate second- and first-order literals
+│   └───lifting         : Replace ground terms with variables
+├───output              : Output directory for images etc.
+├───slides              : Lecture slides
+└───src                 : Code for the live coding session
+```
+
 Table of Contents
 -----------------
 
